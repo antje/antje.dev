@@ -1,4 +1,4 @@
-/* antje.dev — Multi-Silicon AI Inference / Roofline Design System */
+/* antje.dev : Multi-Silicon AI Inference / Roofline Design System */
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -476,6 +476,13 @@ a:hover {
   font-size: 1.1rem;
   font-weight: 500;
   color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.hero-prev {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
   margin-bottom: 20px;
 }
 
@@ -708,7 +715,7 @@ a:hover {
 }
 
 /* ==========================================================================
-   Stage 02 — Research & Open-Source Tools
+   Stage 02 : Research & Open-Source Tools
    ========================================================================== */
 .research-grid {
   display: grid;
@@ -883,7 +890,7 @@ a:hover {
 }
 
 /* ==========================================================================
-   Stage 03 — Speaking, Podcasts & Writing
+   Stage 03 : Speaking, Podcasts & Writing
    ========================================================================== */
 .filter-bar {
   display: flex;
@@ -1103,7 +1110,7 @@ a:hover {
 }
 
 /* ==========================================================================
-   Stage 04 — Books, Teaching & Community
+   Stage 04 : Books, Teaching & Community
    ========================================================================== */
 .books-grid {
   display: grid;
@@ -1217,7 +1224,7 @@ a:hover {
 }
 
 /* ==========================================================================
-   Footer — Telemetry Strip
+   Footer : Telemetry Strip
    ========================================================================== */
 .site-footer {
   background: var(--bg-elevated);
