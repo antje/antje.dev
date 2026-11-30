@@ -476,6 +476,13 @@ a:hover {
   font-size: 1.1rem;
   font-weight: 500;
   color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.hero-prev {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
   margin-bottom: 20px;
 }
 
