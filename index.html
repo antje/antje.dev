@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
   <title>Antje Barth — Member of Technical Staff, Gimlet Labs</title>
   <meta name="description" content="Antje Barth — Member of Technical Staff at Gimlet Labs building heterogeneous multi-silicon AI inference systems. AI performance researcher, keynote speaker, O'Reilly author, and DeepLearning.AI instructor for 500K+ learners." />
   <link rel="icon" type="image/png" href="/assets/antje-hero.png" />
@@ -630,13 +631,12 @@
       ttftEl.textContent = `TTFT: ${ms}ms`;
     });
 
-    // Theme toggle (dark default matching GitHub header, persisted in localStorage)
+    // Theme toggle (always loads in dark mode by default; light mode available on toggle)
     const html = document.documentElement;
     const themeToggle = document.getElementById('theme-toggle');
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'light') {
-      html.setAttribute('data-theme', 'light');
-    }
+    try {
+      localStorage.removeItem('theme');
+    } catch (_) {}
 
     themeToggle.addEventListener('click', () => {
       const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
@@ -645,7 +645,6 @@
       } else {
         html.removeAttribute('data-theme');
       }
-      localStorage.setItem('theme', next);
     });
 
     // Mobile menu toggle
