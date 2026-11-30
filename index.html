@@ -1,895 +1,80 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Antje Barth — Member of Technical Staff, AI Product Leader</title>
-  <meta name="description" content="Antje Barth - Member of Technical Staff and AI Product Leader at Amazon AGI. Keynote speaker and O'Reilly author. Driving product adoption for next-generation AI.">
-  <link rel="icon" type="image/png" href="/assets/antje-stage-hero.png">
-  <link rel="canonical" href="https://antje.dev">
-  <meta property="og:title" content="Antje Barth — Member of Technical Staff, AI Product Leader">
-  <meta property="og:description" content="AI Product Leader at Amazon AGI. Keynote speaker and O'Reilly author driving product adoption for next-generation AI.">
-  <meta property="og:image" content="https://antje.dev/assets/antje-og.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Antje Barth — AI Product Leader, keynote speaker, O'Reilly author">
-  <meta property="og:url" content="https://antje.dev">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@anbarth">
-  <meta name="twitter:image" content="https://antje.dev/assets/antje-og.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    :root {
-      --bg-primary: #0a0a0b;
-      --bg-secondary: #111113;
-      --bg-card: #18181b;
-      --bg-card-hover: #1f1f23;
-      --text-primary: #fafafa;
-      --text-secondary: #a1a1aa;
-      --text-muted: #71717a;
-      --accent-primary: #3b82f6;
-      --accent-secondary: #8b5cf6;
-      --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #ec4899 100%);
-      --border-color: #27272a;
-      --border-subtle: rgba(255,255,255,0.06);
-      --header-bg: rgba(10, 10, 11, 0.8);
-      --icon-filter: brightness(0) invert(1);
-    }
-
-    [data-theme="light"] {
-      --bg-primary: #ffffff;
-      --bg-secondary: #f4f4f5;
-      --bg-card: #fafafa;
-      --bg-card-hover: #f0f0f2;
-      --text-primary: #18181b;
-      --text-secondary: #52525b;
-      --text-muted: #71717a;
-      --accent-primary: #2563eb;
-      --accent-secondary: #7c3aed;
-      --border-color: #e4e4e7;
-      --border-subtle: rgba(0,0,0,0.06);
-      --header-bg: rgba(255, 255, 255, 0.8);
-      --icon-filter: brightness(0);
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg-primary);
-      color: var(--text-primary);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color 0.3s, color 0.3s;
-    }
-
-    a {
-      color: var(--accent-primary);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    a:hover {
-      color: var(--accent-secondary);
-    }
-
-    .skip-link {
-      position: absolute;
-      top: -40px;
-      left: 0;
-      background: var(--accent-primary);
-      color: white;
-      padding: 8px;
-      z-index: 100;
-    }
-
-    .skip-link:focus {
-      top: 0;
-    }
-
-    /* Navigation */
-    .site-header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      padding: 1rem 2rem;
-      background: var(--header-bg);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border-subtle);
-      transition: background-color 0.3s, border-color 0.3s;
-    }
-
-    .site-header .inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 2rem;
-    }
-
-    .logo {
-      font-weight: 700;
-      font-size: 1.1rem;
-      color: var(--text-primary);
-      text-decoration: none;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--text-primary);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .social-icons {
-      display: flex;
-      gap: 0.75rem;
-    }
-
-    .social-icons a {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 36px;
-      height: 36px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      transition: all 0.2s;
-    }
-
-    .social-icons a:hover {
-      background: var(--accent-primary);
-      border-color: var(--accent-primary);
-    }
-
-    .social-icons img,
-    .social-icons svg {
-      width: 18px;
-      height: 18px;
-      filter: var(--icon-filter);
-      opacity: 0.8;
-    }
-
-    .social-icons a:hover img,
-    .social-icons a:hover svg {
-      opacity: 1;
-    }
-
-    .theme-toggle {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 36px;
-      height: 36px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .theme-toggle:hover {
-      background: var(--bg-card-hover);
-      border-color: var(--text-muted);
-    }
-
-    .theme-toggle svg {
-      width: 18px;
-      height: 18px;
-      color: var(--text-primary);
-      transition: transform 0.3s;
-    }
-
-    .theme-toggle:hover svg {
-      transform: rotate(15deg);
-    }
-
-    .theme-toggle .sun-icon {
-      display: none;
-    }
-
-    .theme-toggle .moon-icon {
-      display: block;
-    }
-
-    [data-theme="light"] .theme-toggle .sun-icon {
-      display: block;
-    }
-
-    [data-theme="light"] .theme-toggle .moon-icon {
-      display: none;
-    }
-
-    /* Hamburger Menu */
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      justify-content: center;
-      gap: 5px;
-      width: 36px;
-      height: 36px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      cursor: pointer;
-      padding: 8px;
-      transition: all 0.2s;
-    }
-
-    .hamburger:hover {
-      background: var(--bg-card-hover);
-      border-color: var(--text-muted);
-    }
-
-    .hamburger span {
-      display: block;
-      width: 100%;
-      height: 2px;
-      background: var(--text-primary);
-      border-radius: 2px;
-      transition: all 0.3s;
-    }
-
-    .hamburger.active span:nth-child(1) {
-      transform: rotate(45deg) translate(5px, 5px);
-    }
-
-    .hamburger.active span:nth-child(2) {
-      opacity: 0;
-    }
-
-    .hamburger.active span:nth-child(3) {
-      transform: rotate(-45deg) translate(5px, -5px);
-    }
-
-    .mobile-menu {
-      display: none;
-      position: fixed;
-      top: 68px;
-      left: 0;
-      right: 0;
-      background: var(--bg-primary);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border-color);
-      padding: 1.5rem 2rem;
-      z-index: 99;
-      transform: translateY(-100%);
-      opacity: 0;
-      transition: all 0.3s ease;
-    }
-
-    .mobile-menu.active {
-      transform: translateY(0);
-      opacity: 1;
-    }
-
-    .mobile-menu ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .mobile-menu a {
-      display: block;
-      padding: 0.75rem 1rem;
-      color: var(--text-secondary);
-      font-size: 1rem;
-      font-weight: 500;
-      border-radius: 8px;
-      transition: all 0.2s;
-    }
-
-    .mobile-menu a:hover {
-      background: var(--bg-card);
-      color: var(--text-primary);
-    }
-
-    /* Hero Section */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      padding: 8rem 2rem 4rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 800px;
-      height: 800px;
-      background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero .inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4rem;
-      align-items: center;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-copy {
-      max-width: 600px;
-    }
-
-    .eyebrow {
-      font-size: 1rem;
-      color: var(--text-secondary);
-      font-weight: 500;
-      margin-bottom: 0.5rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.5rem, 5vw, 4rem);
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-      margin-bottom: 1rem;
-    }
-
-    .hero h1 span {
-      background: var(--accent-gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .tagline {
-      font-size: 1.25rem;
-      color: var(--text-primary);
-      margin-bottom: 2rem;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid var(--border-color);
-      font-weight: 600;
-    }
-
-    .intro {
-      font-size: 1.1rem;
-      color: var(--text-secondary);
-      line-height: 1.8;
-      margin-bottom: 2rem;
-    }
-
-    .hero-cta {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .primary-button, .ghost-button {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.875rem 1.75rem;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.2s;
-      cursor: pointer;
-      border: none;
-    }
-
-    .primary-button {
-      background: var(--text-primary);
-      color: var(--bg-primary);
-    }
-
-    .primary-button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 40px rgba(255,255,255,0.15);
-      color: var(--bg-primary);
-    }
-
-    .ghost-button {
-      background: transparent;
-      color: var(--text-primary);
-      border: 1px solid var(--border-color);
-    }
-
-    .ghost-button:hover {
-      background: var(--bg-card);
-      border-color: var(--text-muted);
-      color: var(--text-primary);
-    }
-
-    .hero-portrait {
-      width: 380px;
-      height: 380px;
-      background-image: var(--hero-photo);
-      background-size: cover;
-      background-position: center top;
-      border-radius: 50%;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-    }
-
-    /* Sections */
-    .portfolio {
-      padding: 6rem 2rem;
-    }
-
-    .portfolio .inner {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 4rem;
-    }
-
-    .section-heading h2 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 1rem;
-    }
-
-    .section-heading p {
-      color: var(--text-secondary);
-      font-size: 1.1rem;
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    /* Cards */
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 1.5rem;
-      transition: all 0.3s, background-color 0.3s;
-    }
-
-    .card:hover {
-      background: var(--bg-card-hover);
-      transform: translateY(-4px);
-      border-color: var(--text-muted);
-    }
-
-    .card-thumb {
-      width: 100%;
-      border-radius: 12px;
-      overflow: hidden;
-      margin-bottom: 1.25rem;
-    }
-
-    .card-thumb img {
-      width: 100%;
-      display: block;
-      border-radius: 12px;
-    }
-
-    .video-thumb {
-      position: relative;
-      width: 100%;
-      padding-bottom: 56.25%;
-      margin-bottom: 1.25rem;
-      border-radius: 12px;
-      overflow: hidden;
-      background: var(--bg-secondary);
-    }
-
-    .video-thumb iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    .card-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 0.75rem;
-    }
-
-    .card-meta.stacked {
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-
-    .course-card .card-meta.stacked {
-      align-items: center;
-    }
-
-    .meta-row {
-      display: flex;
-      gap: 0.75rem;
-      align-items: center;
-    }
-
-    .category {
-      display: inline-block;
-      padding: 0.25rem 0.75rem;
-      background: rgba(59, 130, 246, 0.15);
-      color: var(--accent-primary);
-      border-radius: 100px;
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
-
-    .date {
-      color: var(--text-muted);
-      font-size: 0.8rem;
-    }
-
-    .event, .outlet {
-      color: var(--text-secondary);
-      font-size: 0.85rem;
-      font-weight: 500;
-    }
-
-    .card h3 {
-      font-size: 1.15rem;
-      font-weight: 600;
-      margin-bottom: 0.75rem;
-      line-height: 1.4;
-      color: var(--text-primary);
-    }
-
-    .card h3 a {
-      color: var(--text-primary);
-    }
-
-    .card h3 a:hover {
-      color: var(--accent-primary);
-    }
-
-    .card p {
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-      line-height: 1.7;
-      margin-bottom: 1rem;
-    }
-
-    .text-link {
-      display: inline-flex;
-      align-items: center;
-      color: var(--accent-primary);
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    .text-link:hover {
-      color: var(--accent-secondary);
-    }
-
-    .card-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.5rem 1rem;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      color: var(--text-secondary);
-      font-size: 0.85rem;
-      font-weight: 500;
-      text-decoration: none;
-      transition: all 0.2s;
-    }
-
-    .card-link:hover {
-      background: var(--bg-card-hover);
-      color: var(--text-primary);
-      border-color: var(--text-muted);
-    }
-
-    .card-link svg {
-      width: 14px;
-      height: 14px;
-    }
-
-    .card-links {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      margin-top: 1rem;
-    }
-
-    /* Books Grid */
-    .books-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 2rem;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    .book-card {
-      display: block;
-      text-align: center;
-      padding: 2rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .book-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: var(--accent-gradient);
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-
-    .book-card:hover::before {
-      opacity: 1;
-    }
-
-    .book-cover {
-      width: 100%;
-      max-width: 200px;
-      margin: 0 auto 1.5rem;
-      display: block;
-      border-radius: 8px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-      transition: transform 0.3s;
-    }
-
-    .book-card:hover .book-cover {
-      transform: scale(1.02);
-    }
-
-    .book-tag {
-      display: inline-block;
-      padding: 0.25rem 0.75rem;
-      background: rgba(59, 130, 246, 0.15);
-      color: var(--accent-primary);
-      border-radius: 100px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      margin-bottom: 0.75rem;
-    }
-
-    .book-title {
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin-bottom: 0.75rem;
-    }
-
-    .book-description {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-      margin-bottom: 1.5rem;
-      line-height: 1.7;
-    }
-
-    .book-links {
-      display: flex;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .book-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.5rem 1rem;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      color: var(--text-secondary);
-      font-size: 0.85rem;
-      font-weight: 500;
-      text-decoration: none;
-      transition: all 0.2s;
-    }
-
-    .book-link:hover {
-      background: var(--bg-card-hover);
-      color: var(--text-primary);
-      border-color: var(--text-muted);
-    }
-
-    .book-link svg {
-      width: 14px;
-      height: 14px;
-    }
-
-    /* Course */
-    .courses-grid {
-      grid-template-columns: 1fr;
-      max-width: 500px;
-      margin: 0 auto;
-    }
-
-    .course-card {
-      text-align: center;
-    }
-
-    .course-media {
-      margin-bottom: 1.25rem;
-      border-radius: 12px;
-      overflow: hidden;
-    }
-
-    .course-media img {
-      width: 100%;
-      height: auto;
-    }
-
-    .course-links {
-      margin-top: 1rem;
-    }
-
-    /* Section CTA */
-    .section-cta {
-      text-align: center;
-      margin-top: 2rem;
-    }
-
-    /* Footer */
-    .site-footer {
-      background: var(--bg-secondary);
-      border-top: 1px solid var(--border-color);
-      padding: 2rem;
-      text-align: center;
-    }
-
-    .footer-meta {
-      color: var(--text-muted);
-      font-size: 0.85rem;
-    }
-
-    /* Responsive */
-    @media (max-width: 968px) {
-      .hero .inner {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-
-      .hero-copy {
-        max-width: 100%;
-      }
-
-      .hero-cta {
-        justify-content: center;
-      }
-
-      .hero-portrait {
-        width: 300px;
-        height: 300px;
-        margin: 0 auto;
-      }
-
-      .nav-links {
-        display: none;
-      }
-
-      .hamburger {
-        display: flex;
-      }
-
-      .mobile-menu {
-        display: block;
-      }
-
-      .books-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .site-header {
-        padding: 1rem;
-      }
-
-      .hero {
-        padding: 7rem 1.5rem 3rem;
-      }
-
-      .portfolio {
-        padding: 4rem 1.5rem;
-      }
-
-      .card-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-cta {
-        flex-direction: column;
-        align-items: center;
-      }
-
-      .primary-button, .ghost-button {
-        width: 100%;
-        max-width: 280px;
-        justify-content: center;
-      }
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antje Barth — Member of Technical Staff, Gimlet Labs</title>
+  <meta name="description" content="Antje Barth — Member of Technical Staff at Gimlet Labs building heterogeneous multi-silicon AI inference systems. AI performance researcher, keynote speaker, O'Reilly author, and DeepLearning.AI instructor for 500K+ learners." />
+  <link rel="icon" type="image/png" href="/assets/antje-hero.png" />
+  <link rel="canonical" href="https://antje.dev" />
+
+  <meta property="og:title" content="Antje Barth — Member of Technical Staff, Gimlet Labs" />
+  <meta property="og:description" content="Building heterogeneous multi-silicon AI inference systems at Gimlet Labs. Runnable GPU/SRAM research, agent evals, keynote speaker, and O'Reilly author." />
+  <meta property="og:image" content="https://antje.dev/assets/antje-og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Antje Barth — Member of Technical Staff at Gimlet Labs, Multi-Silicon AI Inference" />
+  <meta property="og:url" content="https://antje.dev" />
+  <meta property="og:type" content="website" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@anbarth" />
+  <meta name="twitter:title" content="Antje Barth — Member of Technical Staff, Gimlet Labs" />
+  <meta name="twitter:description" content="Building heterogeneous multi-silicon AI inference systems at Gimlet Labs. Runnable GPU/SRAM research, keynote speaker, and O'Reilly author." />
+  <meta name="twitter:image" content="https://antje.dev/assets/antje-og.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Sticky Header -->
   <header class="site-header">
-    <div class="inner">
-      <a class="logo" href="#top">Antje Barth</a>
+    <div class="header-inner">
+      <a class="brand" href="#about">
+        <span>antje.dev</span>
+        <span class="brand-tag">Gimlet Labs</span>
+      </a>
+
       <nav aria-label="Primary navigation">
         <ul class="nav-links">
           <li><a href="#about">About</a></li>
-          <li><a href="#keynotes">Keynotes</a></li>
-          <li><a href="#books">Books</a></li>
-          <li><a href="#course">Online Course</a></li>
-          <li><a href="#press">PR/Media</a></li>
-          <li><a href="#blog">Blog</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#speaking">Speaking &amp; Media</a></li>
+          <li><a href="#books">Books &amp; Teaching</a></li>
         </ul>
       </nav>
-      <div class="nav-actions">
-        <div class="social-icons">
-          <a href="https://www.linkedin.com/in/antje-barth/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
-            <img src="assets/linkedin.png" alt="LinkedIn" width="32" height="32" />
+
+      <div class="header-actions">
+        <button id="spec-toggle" class="spec-toggle" type="button" aria-expanded="false" aria-controls="spec-drawer">
+          <span>⚡</span>
+          <span>TL;DR</span>
+          <span class="spec-label-full">· Speculative</span>
+        </button>
+
+        <div class="social-row">
+          <a class="icon-btn" href="https://github.com/antje" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.79-.26.79-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.31.76-1.6-2.66-.31-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.69.8.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
           </a>
-          <a href="https://x.com/anbarth" aria-label="X" target="_blank" rel="noopener noreferrer">
-            <img src="assets/x.svg" alt="X" width="32" height="32" />
+          <a class="icon-btn" href="https://www.linkedin.com/in/antje-barth/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
           </a>
-          <a href="https://github.com/antje" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
-            <img src="assets/github.png" alt="GitHub" width="32" height="32" />
+          <a class="icon-btn" href="https://x.com/anbarth" target="_blank" rel="noopener noreferrer" aria-label="X">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
           </a>
-          <a href="https://www.youtube.com/@AIPerformanceEngineering" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          <a class="icon-btn" href="https://www.youtube.com/@AIPerformanceEngineering" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.51 3.55 12 3.55 12 3.55s-7.51 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.87.5 9.38.5 9.38.5s7.51 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>
           </a>
         </div>
-        <button class="theme-toggle" aria-label="Toggle light/dark mode">
-          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
-          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
             <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -901,407 +86,510 @@
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
           </svg>
         </button>
-        <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+
+        <button class="icon-btn hamburger" id="hamburger" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
           <span></span>
           <span></span>
           <span></span>
         </button>
       </div>
     </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+      <ul>
+        <li><a href="#about">01 · About</a></li>
+        <li><a href="#research">02 · Research &amp; Tools</a></li>
+        <li><a href="#speaking">03 · Speaking &amp; Media</a></li>
+        <li><a href="#books">04 · Books &amp; Teaching</a></li>
+        <li><a href="https://github.com/antje" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+        <li><a href="https://www.linkedin.com/in/antje-barth/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+        <li><a href="https://x.com/anbarth" target="_blank" rel="noopener noreferrer">X ↗</a></li>
+        <li><a href="https://www.youtube.com/@AIPerformanceEngineering" target="_blank" rel="noopener noreferrer">YouTube ↗</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <nav class="mobile-menu" aria-label="Mobile navigation">
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#keynotes">Keynotes</a></li>
-      <li><a href="#books">Books</a></li>
-      <li><a href="#course">Online Course</a></li>
-      <li><a href="#press">PR/Media</a></li>
-      <li><a href="#blog">Blog</a></li>
-    </ul>
+  <!-- Disaggregated Multi-Silicon Stage Strip -->
+  <nav class="pipeline-bar" aria-label="Page inference pipeline stages">
+    <div class="container">
+      <div class="pipeline-grid">
+        <a class="pipeline-stage is-active" href="#about" data-stage-link="about">
+          <span class="pipeline-chip chip-gpu">01 · GPU</span>
+          <span class="pipeline-label">Prefill / Intro</span>
+        </a>
+        <a class="pipeline-stage" href="#research" data-stage-link="research">
+          <span class="pipeline-chip chip-sram">02 · SRAM</span>
+          <span class="pipeline-label">Decode / Research</span>
+        </a>
+        <a class="pipeline-stage" href="#speaking" data-stage-link="speaking">
+          <span class="pipeline-chip chip-cpu">03 · CPU</span>
+          <span class="pipeline-label">Tool Calls / Talks</span>
+        </a>
+        <a class="pipeline-stage" href="#books" data-stage-link="books">
+          <span class="pipeline-chip chip-kv">04 · KV CACHE</span>
+          <span class="pipeline-label">Books &amp; Archive</span>
+        </a>
+      </div>
+    </div>
   </nav>
 
   <main id="main-content">
-    <section class="hero" id="about">
-      <div class="inner">
-        <div class="hero-copy">
-          <p class="eyebrow">Hi! I'm</p>
-          <h1><span>Antje</span> Barth</h1>
-          <p class="tagline">Member of Technical Staff · AI Product Leader · Keynote Speaker · O'Reilly Author</p>
-          <p class="intro">
-            As a Member of Technical Staff at Amazon AGI, I own the product adoption strategy for next-generation AI, from market positioning through activation and retention. I work cross-functionally with Research, Product, Engineering, and GTM to turn builder signal into roadmap priorities and ship the product changes that move adoption. O'Reilly author and instructor for 500K+ learners.
-          </p>
-          <div class="hero-cta">
-            <a class="primary-button" href="#keynotes">
-              Watch a keynote
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <a class="ghost-button" href="#books">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-              Explore my books
-            </a>
-            <a class="ghost-button" href="#course">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
-              Learn AI fundamentals
-            </a>
-            <a class="ghost-button" href="https://www.meetup.com/ai-performance-engineering/" target="_blank">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              Join online meetups
-            </a>
+    <!-- Speculative Reading Drawer -->
+    <div class="container">
+      <aside id="spec-drawer" class="spec-drawer" hidden aria-label="Speculative reading summary">
+        <div class="spec-drawer-head">
+          <span class="spec-badge">SPECULATIVE READING · DRAFT ACCEPTED (4.2× FASTER, SAME OUTPUT DISTRIBUTION)</span>
+          <button id="spec-close" class="spec-close" type="button">[disable]</button>
+        </div>
+        <ul class="spec-list">
+          <li><strong>Now:</strong> Member of Technical Staff at <a href="https://gimletlabs.ai" target="_blank" rel="noopener noreferrer">Gimlet Labs</a>, building heterogeneous multi-silicon AI inference systems for agentic workloads.</li>
+          <li><strong>Research &amp; open source:</strong> Runnable GPU/SRAM performance notes (<code>antje/research</code>), log-based agent evals (<code>antje/bakeoff</code>), and decision review loops (<code>antje/product-coach</code>).</li>
+          <li><strong>Track record:</strong> Co-author of 2 O’Reilly books, DeepLearning.AI instructor for 500K+ learners, AI Engineer World’s Fair keynote speaker, and co-host of the AI Performance Engineering Meetup.</li>
+        </ul>
+      </aside>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- STAGE 01: PREFILL / GPU — HERO                                   -->
+    <!-- ================================================================ -->
+    <section class="hero" id="about" data-stage="about">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="stage-eyebrow chip-gpu">STAGE 01 · PREFILL · GPU — AI SYSTEMS &amp; MULTI-SILICON INFERENCE</span>
+            <h1>Antje Barth</h1>
+            <p class="hero-role">
+              Member of Technical Staff · <a href="https://gimletlabs.ai" target="_blank" rel="noopener noreferrer">Gimlet Labs</a>
+            </p>
+            <p class="hero-bio">
+              Building heterogeneous AI inference systems at Gimlet Labs—running agentic workloads across diverse silicon for step-change latency and throughput. Outside work, I publish reproducible experiments on GPU/SRAM bottlenecks and build practical eval tools so teams know what’s actually worth shipping.
+            </p>
+
+            <div class="topic-pills" aria-label="Focus areas">
+              <span class="pill">kernels</span>
+              <span class="pill">schedulers</span>
+              <span class="pill">agent evals</span>
+              <span class="pill">multi-silicon</span>
+            </div>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#research">Read research notes →</a>
+              <a class="btn btn-secondary" href="#speaking">Watch keynotes</a>
+              <a class="btn btn-secondary" href="https://www.meetup.com/ai-performance-engineering/" target="_blank" rel="noopener noreferrer">AI Perf Meetup ↗</a>
+            </div>
+          </div>
+
+          <!-- Right Column: Clean Portrait Header + Interactive Roofline -->
+          <div class="telemetry-card">
+            <div class="portrait-bar">
+              <img class="portrait-img" src="assets/antje-hero.png" alt="Antje Barth speaking on stage" width="76" height="76" />
+              <div>
+                <div class="portrait-meta-title">Antje Barth</div>
+                <div class="portrait-meta-sub">San Francisco Bay Area · Multi-silicon inference</div>
+              </div>
+            </div>
+
+            <div class="roofline-wrap">
+              <svg class="roofline-svg" viewBox="0 0 380 186" role="img" aria-label="Interactive Roofline Model showing memory-bandwidth bound vs compute bound regimes">
+                <g stroke="var(--grid-line)" stroke-width="1">
+                  <line x1="48" y1="24" x2="360" y2="24" />
+                  <line x1="48" y1="64" x2="360" y2="64" />
+                  <line x1="48" y1="104" x2="360" y2="104" />
+                  <line x1="48" y1="144" x2="360" y2="144" />
+                  <line x1="108" y1="16" x2="108" y2="148" />
+                  <line x1="176" y1="16" x2="176" y2="148" />
+                  <line x1="244" y1="16" x2="244" y2="148" />
+                  <line x1="312" y1="16" x2="312" y2="148" />
+                </g>
+
+                <line x1="48" y1="148" x2="362" y2="148" stroke="var(--text-muted)" stroke-width="1.25" />
+                <line x1="48" y1="16" x2="48" y2="148" stroke="var(--text-muted)" stroke-width="1.25" />
+                <text x="20" y="84" transform="rotate(-90 20 84)" text-anchor="middle" fill="var(--text-muted)" font-size="12" font-family="var(--font-mono)">FLOP/s</text>
+                <text x="205" y="173" text-anchor="middle" fill="var(--text-muted)" font-size="12" font-family="var(--font-mono)">arithmetic intensity →</text>
+
+                <line x1="176" y1="30" x2="176" y2="148" stroke="var(--text-muted)" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.65" />
+                <text x="183" y="140" fill="var(--text-muted)" font-size="12" font-family="var(--font-mono)">ridge point</text>
+
+                <path d="M 58 148 L 176 30 L 354 30" fill="none" stroke="var(--cyan)" stroke-width="2.75" stroke-linejoin="round" />
+                <text x="108" y="80" transform="rotate(-45 108 80)" text-anchor="middle" fill="var(--emerald)" font-size="12" font-weight="600">memory bound</text>
+                <text x="272" y="21" text-anchor="middle" fill="var(--cyan)" font-size="12" font-weight="600">compute bound</text>
+
+                <circle id="roof-ring" class="roofline-ring" cx="116" cy="90" r="10" fill="none" stroke="var(--emerald)" stroke-width="1.5" opacity="0.5" />
+                <circle id="roof-dot" class="roofline-dot" cx="116" cy="90" r="5" fill="var(--emerald)" />
+              </svg>
+            </div>
+
+            <div class="workload-tabs" role="tablist" aria-label="Inference workload stages">
+              <button class="wl-btn active" type="button" data-wl="decode">Decode → SRAM</button>
+              <button class="wl-btn" type="button" data-wl="prefill">Prefill → GPU</button>
+              <button class="wl-btn" type="button" data-wl="tool">Tool Call → CPU</button>
+            </div>
+            <p id="wl-caption" class="wl-caption">
+              Decode (batch=32) → Low arithmetic intensity. KV-cache reads pin you to the bandwidth slope—SRAM chips shine here.
+            </p>
           </div>
         </div>
-        <div
-          class="hero-portrait"
-          style="--hero-photo: url('assets/antje-stage-hero.png');"
-          role="img"
-          aria-label="Portrait of Antje Barth speaking on stage"></div>
       </div>
     </section>
 
-    <section class="portfolio" id="keynotes">
-      <div class="inner">
-        <div class="section-heading">
-          <h2>Keynotes & Talks</h2>
-          <p>A few recent talks where I share what I've learned building and scaling AI systems.</p>
+    <!-- ================================================================ -->
+    <!-- STAGE 02: DECODE / SRAM — RESEARCH & OPEN-SOURCE TOOLS           -->
+    <!-- ================================================================ -->
+    <section class="section" id="research" data-stage="research">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="stage-eyebrow chip-sram">STAGE 02 · DECODE · SRAM — MEMORY-RICH EXPERIMENTS</span>
+            <h2>Research &amp; Open-Source Tools</h2>
+            <p class="section-sub">
+              Runnable experiments on inference bottlenecks, plus practical evaluation and decision tools built for real workloads.
+            </p>
+          </div>
+          <a class="section-link" href="https://github.com/antje" target="_blank" rel="noopener noreferrer">All repositories on GitHub ↗</a>
         </div>
-        <div class="card-grid">
-          <article class="card">
-            <div class="video-thumb">
-              <iframe src="https://www.youtube.com/embed/2JX6JYyQG4Y" title="Keynote video"
-                allowfullscreen loading="lazy"></iframe>
-            </div>
-            <div class="card-meta stacked">
-              <div class="meta-row">
-                <span class="category">Conference Keynote</span>
-                <span class="date">June 2026 · San Francisco</span>
+
+        <div class="research-grid">
+          <!-- Featured Research Panel + Batch Size Reality Check -->
+          <article class="panel research-featured">
+            <div>
+              <div class="panel-top">
+                <a class="repo-name" href="https://github.com/antje/research" target="_blank" rel="noopener noreferrer">antje/research</a>
+                <span class="tag tag-emerald">Inference · Runnable Notes</span>
               </div>
-              <span class="event">AI Engineer World's Fair</span>
+              <p class="panel-desc">
+                Hardware-grounded technical notes and reproducible experiments on heterogeneous inference, GPU/SRAM bottlenecks, scheduling, and serving economics.
+              </p>
+
+              <div class="post-list">
+                <a class="post-item" href="https://github.com/antje/research/tree/main/posts/2026-09-28-pm-decode-wants-sram" target="_blank" rel="noopener noreferrer">
+                  <span class="post-title">More batch won’t make decode compute-bound →</span>
+                  <span class="post-excerpt">Why KV-cache traffic keeps decode pinned to memory bandwidth even as batch size grows.</span>
+                </a>
+                <a class="post-item" href="https://github.com/antje/research/tree/main/posts/2026-10-25-pm-bad-guesser-same-answer" target="_blank" rel="noopener noreferrer">
+                  <span class="post-title">Why a bad guesser can’t skew what your model says →</span>
+                  <span class="post-excerpt">Speculative decoding preserves the target model’s exact output distribution while changing speed.</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Interactive Batch Size Reality Check -->
+            <div class="batch-widget">
+              <div class="batch-header">
+                <label class="batch-label" for="batch-slider">Batch Size Reality Check (Decode)</label>
+                <span class="batch-value" id="batch-value">batch = 16</span>
+              </div>
+              <input class="batch-slider" id="batch-slider" type="range" min="1" max="256" value="16" />
+              <div class="batch-verdict" id="batch-verdict">
+                → Memory-bandwidth bound (reading model weights + KV cache for every token).
+              </div>
+            </div>
+          </article>
+
+          <!-- Tools & Gimlet Stack -->
+          <div class="tools-stack">
+            <article class="panel tool-card">
+              <div>
+                <div class="panel-top">
+                  <a class="repo-name" href="https://github.com/antje/bakeoff" target="_blank" rel="noopener noreferrer">antje/bakeoff</a>
+                  <span class="tag tag-cyan">Agent Evals</span>
+                </div>
+                <p class="panel-desc">
+                  Turn real agent logs into a multi-model bakeoff ranked by <em>cost per correct call</em>—evaluate latency, accuracy, and economics on your own workloads.
+                </p>
+              </div>
+              <a class="card-arrow" href="https://github.com/antje/bakeoff" target="_blank" rel="noopener noreferrer">View repo &amp; replay harness ↗</a>
+            </article>
+
+            <article class="panel tool-card">
+              <div>
+                <div class="panel-top">
+                  <a class="repo-name" href="https://github.com/antje/product-coach" target="_blank" rel="noopener noreferrer">antje/product-coach</a>
+                  <span class="tag">Decision Loops</span>
+                </div>
+                <p class="panel-desc">
+                  Coaching skills that challenge product bets with your own metrics—and keep score on whether the advice actually held up.
+                </p>
+              </div>
+              <a class="card-arrow" href="https://github.com/antje/product-coach" target="_blank" rel="noopener noreferrer">Explore product-coach ↗</a>
+            </article>
+
+            <article class="panel tool-card">
+              <div>
+                <div class="panel-top">
+                  <a class="repo-name" href="https://gimletlabs.ai" target="_blank" rel="noopener noreferrer">Gimlet Labs</a>
+                  <span class="tag tag-emerald">Multi-Silicon Cloud</span>
+                </div>
+                <p class="panel-desc">
+                  Applied research lab building the first multi-silicon inference cloud—orchestrating agentic workloads across GPUs, SRAM chips, and CPUs.
+                </p>
+              </div>
+              <a class="card-arrow" href="https://gimletlabs.ai" target="_blank" rel="noopener noreferrer">Visit gimletlabs.ai ↗</a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- STAGE 03: TOOL CALLS / CPU — SPEAKING, PODCASTS & WRITING        -->
+    <!-- ================================================================ -->
+    <section class="section" id="speaking" data-stage="speaking">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="stage-eyebrow chip-cpu">STAGE 03 · TOOL CALLS · CPU — KEYNOTES, PODCASTS &amp; WRITING</span>
+            <h2>Speaking &amp; Media</h2>
+            <p class="section-sub">
+              Conference keynotes, technical podcasts, and articles on AI systems, agents, and developer experience.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter speaking and media">
+            <button class="filter-btn active" type="button" data-filter="all">All</button>
+            <button class="filter-btn" type="button" data-filter="keynotes">Keynotes</button>
+            <button class="filter-btn" type="button" data-filter="media">Podcasts &amp; Press</button>
+            <button class="filter-btn" type="button" data-filter="blog">AWS Blog Archive</button>
+          </div>
+        </div>
+
+        <!-- Fast Click-to-Load Keynote Cards -->
+        <div class="keynotes-grid" id="keynotes-grid">
+          <article class="panel keynote-card">
+            <button class="yt-facade" type="button" data-yt="2JX6JYyQG4Y" data-title="Perception Agents keynote" aria-label="Play Perception Agents keynote video">
+              <img src="https://i.ytimg.com/vi/2JX6JYyQG4Y/hqdefault.jpg" alt="Perception Agents keynote thumbnail" loading="lazy" />
+              <span class="yt-play-badge">
+                <span class="yt-play-btn">▶ Play keynote</span>
+              </span>
+            </button>
+            <div class="keynote-meta">
+              <span class="keynote-event">AI Engineer World’s Fair</span>
+              <span>June 2026 · San Francisco</span>
             </div>
             <h3>Perception Agents</h3>
-            <p>What it takes to build agents that can perceive and act on the world around them—lessons from the Amazon AGI Lab on where agentic AI is heading next.</p>
-            <div class="card-links">
-              <a class="card-link" href="https://www.youtube.com/watch?v=2JX6JYyQG4Y" target="_blank">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/><path fill="var(--bg-secondary)" d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                Watch on YouTube
-              </a>
+            <p>What it takes to build agents that perceive and act on real interfaces—lessons on shared visual context, verification loops, and trustworthy delegation.</p>
+            <div class="inline-links">
+              <a class="chip-link" href="https://www.youtube.com/watch?v=2JX6JYyQG4Y" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
             </div>
           </article>
-          <article class="card">
-            <div class="video-thumb">
-              <iframe src="https://www.youtube.com/embed/WJjInLeaJjo" title="Keynote video"
-                allowfullscreen loading="lazy"></iframe>
-            </div>
-            <div class="card-meta stacked">
-              <div class="meta-row">
-                <span class="category">Conference Keynote</span>
-                <span class="date">June 2025 · San Francisco</span>
-              </div>
-              <span class="event">AI Engineer World's Fair</span>
+
+          <article class="panel keynote-card">
+            <button class="yt-facade" type="button" data-yt="WJjInLeaJjo" data-title="Building Agents at Cloud Scale keynote" aria-label="Play Building Agents at Cloud Scale keynote video">
+              <img src="https://i.ytimg.com/vi/WJjInLeaJjo/hqdefault.jpg" alt="Building Agents at Cloud Scale keynote thumbnail" loading="lazy" />
+              <span class="yt-play-badge">
+                <span class="yt-play-btn">▶ Play keynote</span>
+              </span>
+            </button>
+            <div class="keynote-meta">
+              <span class="keynote-event">AI Engineer World’s Fair</span>
+              <span>June 2025 · San Francisco</span>
             </div>
             <h3>Building Agents at Cloud Scale</h3>
-            <p>A practical path for taking MCP-style agents to AWS scale—what changes at each stage, the patterns that keep agents reliable, and demos along the way.</p>
-            <div class="card-links">
-              <a class="card-link" href="https://www.youtube.com/watch?v=WJjInLeaJjo" target="_blank">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/><path fill="var(--bg-secondary)" d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                Watch on YouTube
-              </a>
+            <p>A practical path for taking MCP-style agents to cloud scale—what changes at each stage, the patterns that keep agents reliable, and live demos.</p>
+            <div class="inline-links">
+              <a class="chip-link" href="https://www.youtube.com/watch?v=WJjInLeaJjo" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
             </div>
           </article>
-          <article class="card">
-            <div class="video-thumb">
-              <iframe src="https://www.youtube.com/embed/9T_BBseYmY8" title="MCP Developer Summit talk"
-                allowfullscreen loading="lazy"></iframe>
-            </div>
-            <div class="card-meta stacked">
-              <div class="meta-row">
-                <span class="category">Talk</span>
-                <span class="date">May 2025 · San Francisco</span>
-              </div>
-              <span class="event">MCP Developer Summit</span>
+
+          <article class="panel keynote-card">
+            <button class="yt-facade" type="button" data-yt="9T_BBseYmY8" data-title="Scaling MCP talk" aria-label="Play Scaling MCP talk video">
+              <img src="https://i.ytimg.com/vi/9T_BBseYmY8/hqdefault.jpg" alt="Scaling MCP talk thumbnail" loading="lazy" />
+              <span class="yt-play-badge">
+                <span class="yt-play-btn">▶ Play talk</span>
+              </span>
+            </button>
+            <div class="keynote-meta">
+              <span class="keynote-event">MCP Developer Summit</span>
+              <span>May 2025 · San Francisco</span>
             </div>
             <h3>Scaling MCP</h3>
-            <p>How to scale the Model Context Protocol in the cloud—serverless HTTP handlers on AWS Lambda, pragmatic context management, and where agentic services are heading next.</p>
-            <div class="card-links">
-              <a class="card-link" href="https://www.youtube.com/watch?v=9T_BBseYmY8" target="_blank">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/><path fill="var(--bg-secondary)" d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                Watch on YouTube
-              </a>
+            <p>Scaling the Model Context Protocol in the cloud—serverless HTTP handlers, pragmatic context management, and where agentic services are heading next.</p>
+            <div class="inline-links">
+              <a class="chip-link" href="https://www.youtube.com/watch?v=9T_BBseYmY8" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
             </div>
           </article>
-          <article class="card">
-            <div class="video-thumb">
-              <iframe src="https://www.youtube.com/embed/90Ir4TMMbS0" title="Keynote video"
-                allowfullscreen loading="lazy"></iframe>
-            </div>
-            <div class="card-meta stacked">
-              <div class="meta-row">
-                <span class="category">Conference Keynote</span>
-                <span class="date">June 2024 · San Francisco</span>
-              </div>
-              <span class="event">AI Engineer World's Fair</span>
+
+          <article class="panel keynote-card">
+            <button class="yt-facade" type="button" data-yt="90Ir4TMMbS0" data-title="From Software Developer to AI Engineer keynote" aria-label="Play From Software Developer to AI Engineer keynote video">
+              <img src="https://i.ytimg.com/vi/90Ir4TMMbS0/hqdefault.jpg" alt="From Software Developer to AI Engineer keynote thumbnail" loading="lazy" />
+              <span class="yt-play-badge">
+                <span class="yt-play-btn">▶ Play keynote</span>
+              </span>
+            </button>
+            <div class="keynote-meta">
+              <span class="keynote-event">AI Engineer World’s Fair</span>
+              <span>June 2024 · San Francisco</span>
             </div>
             <h3>From Software Developer to AI Engineer</h3>
-            <p>How generative AI reshapes software development—new workflows, team habits, and AWS tools that help you move from idea to production faster.</p>
-            <div class="card-links">
-              <a class="card-link" href="https://www.youtube.com/watch?v=90Ir4TMMbS0" target="_blank">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/><path fill="var(--bg-secondary)" d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                Watch on YouTube
-              </a>
+            <p>How generative AI reshapes software development—new workflows, model evaluation habits, and patterns that move teams from prototype to production.</p>
+            <div class="inline-links">
+              <a class="chip-link" href="https://www.youtube.com/watch?v=90Ir4TMMbS0" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
             </div>
           </article>
         </div>
-      </div>
-    </section>
 
-    <section class="portfolio" id="books">
-      <div class="inner">
-        <div class="section-heading">
-          <h2>Books</h2>
-          <p>O'Reilly books I co-authored on generative AI and data science.</p>
-        </div>
-        <div class="books-grid">
-          <article class="card book-card">
-            <img src="assets/gaia-thumb.jpg" alt="Generative AI on AWS Book Cover" class="book-cover">
-            <span class="book-tag">O'Reilly</span>
-            <h3 class="book-title">Generative AI on AWS</h3>
-            <p class="book-description">
-              Build multimodal applications with foundation models, LLMs, and diffusion models. Learn fine-tuning techniques including RLHF, PEFT, and prompt engineering on Amazon Bedrock and SageMaker.
-            </p>
-            <div class="book-links">
-              <a href="https://www.amazon.com/Generative-AI-AWS-Multimodal-Applications/dp/1098159225/" target="_blank" class="book-link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-                Amazon.com
-              </a>
-              <a href="https://github.com/generative-ai-on-aws/generative-ai-on-aws" target="_blank" class="book-link">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                Code
-              </a>
-              <a href="https://course.generativeaionaws.com" target="_blank" class="book-link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-                Course
-              </a>
-            </div>
-          </article>
-
-          <article class="card book-card">
-            <img src="assets/dsoaws-thumb.jpg" alt="Data Science on AWS Book Cover" class="book-cover">
-            <span class="book-tag">O'Reilly</span>
-            <h3 class="book-title">Data Science on AWS</h3>
-            <p class="book-description">
-              Build end-to-end ML pipelines with SageMaker, TensorFlow, and BERT. Master data engineering, model training, hyperparameter tuning, and production deployment at scale.
-            </p>
-            <div class="book-links">
-              <a href="https://www.amazon.com/dp/1492079391/" target="_blank" class="book-link">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-                Amazon.com
-              </a>
-              <a href="https://github.com/data-science-on-aws/workshop" target="_blank" class="book-link">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                Code
-              </a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="portfolio" id="course">
-      <div class="inner">
-        <div class="section-heading">
-          <h2>Online Course</h2>
-          <p>A course I built and co-instructed with Dr. Andrew Ng and DeepLearning.AI.</p>
-        </div>
-        <div class="card-grid courses-grid">
-          <article class="card course-card">
-            <div class="course-media">
-              <img src="assets/gaia-instructors.png" alt="Generative AI with Large Language Models course cover" loading="lazy" width="800" height="450" />
-            </div>
-            <div class="card-meta stacked">
-              <span class="category">Course</span>
-              <span class="outlet">DEEPLEARNING.AI</span>
-            </div>
-            <h3>Generative AI with Large Language Models</h3>
-            <p>On-demand DeepLearning.AI course that I managed development for and co-instructed in collaboration with Dr. Andrew Ng and the team at DeepLearning.AI. We cover the full GenAI lifecycle (data and model selection through evaluation and deployment), explain transformers and fine-tuning, use scaling laws to guide trade-offs, and apply current best practices for training, tuning, inference, tooling, and deployment.</p>
-            <div class="card-links" style="justify-content: center;">
-              <a class="card-link" href="https://www.deeplearning.ai/short-courses/generative-ai-with-llms/" target="_blank">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
-                Explore the Course
-              </a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="portfolio" id="press">
-      <div class="inner">
-        <div class="section-heading">
-          <h2>PR/Media</h2>
-          <p>Podcasts, interviews, and articles where I get to talk shop.</p>
-        </div>
-        <div class="card-grid">
-          <article class="card">
-            <div class="card-meta press-meta">
-              <span class="category">Podcast</span>
-              <span class="date">February 2026</span>
-              <span class="outlet">Super Data Science</span>
-            </div>
-            <div class="video-thumb">
-              <iframe src="https://www.youtube.com/embed/RUklH7dDoRQ" title="Super Data Science podcast: Reinforcement Learning for Agents"
-                allowfullscreen loading="lazy"></iframe>
-            </div>
-            <h3>Reinforcement Learning for Agents</h3>
-            <p>A deep dive into Nova Act, how reinforcement learning enables 90%+ agent reliability, and the future of AI agents as collaborative digital coworkers.</p>
-            <div class="card-links">
-              <a class="card-link" href="https://www.youtube.com/watch?v=RUklH7dDoRQ" target="_blank">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/><path fill="var(--bg-secondary)" d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                Watch on YouTube
-              </a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-meta press-meta">
-              <span class="category">Podcast</span>
-              <span class="date">July 2025</span>
-              <span class="outlet">The New Stack</span>
-            </div>
-            <h3>How AWS is Helping Developers with AI Reality</h3>
-            <p>What it takes to move agentic AI from hype to day-to-day developer reality—tools, safety, and a shipping mindset.</p>
-            <div class="card-links">
-              <a class="card-link" href="https://thenewstack.io/antje-barth-podcast/" target="_blank">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-                Listen to Episode
-              </a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-meta press-meta">
-              <span class="category">Live Interview</span>
-              <span class="date">June 2025</span>
-              <span class="outlet">theCUBE</span>
-            </div>
-            <h3>How open source and agentic AI are converging</h3>
-            <p>Live at Open Source Summit Denver, a look at where open source meets agentic AI—and what that means for teams building on AWS.</p>
-            <div class="card-links">
-              <a class="card-link" href="https://www.youtube.com/watch?v=FGGU7pUJqSQ" target="_blank">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/><path fill="var(--bg-secondary)" d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                Watch Interview
-              </a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-meta press-meta">
-              <span class="category">Article</span>
-              <span class="date">April 2025</span>
-              <span class="outlet">The New Stack</span>
-            </div>
-            <h3>Three AI-Assisted Development Skills You Can Use Today</h3>
-            <p>Three practical skills you can adopt now to level up AI-assisted development without derailing your existing workflow.</p>
-            <div class="card-links">
-              <a class="card-link" href="https://thenewstack.io/three-ai-assisted-development-skills-you-can-start-using-today/" target="_blank">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                Read Article
-              </a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-meta press-meta">
-              <span class="category">Podcast</span>
-              <span class="date">April 2025</span>
-              <span class="outlet">SD Times · What the Dev</span>
-            </div>
-            <h3>The skills developers need in an AI era</h3>
-            <p>A candid chat about the skills that matter as AI becomes table stakes—the rise of AI engineering and even a bit on "vibe coding."</p>
-            <div class="card-links">
-              <a class="card-link" href="https://whatthedev.buzzsprout.com/673192/episodes/16984114-304-the-skills-developers-need-in-an-era-of-ai-development-with-aws-antje-barth" target="_blank">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-                Listen to Episode
-              </a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-meta press-meta">
-              <span class="category">Podcast</span>
-              <span class="date">October 2024</span>
-              <span class="outlet">The Ravit Show</span>
-            </div>
-            <h3>Generative AI/ML for developers</h3>
-            <p>A conversation about how developer advocates help builders navigate new GenAI workflows and bring ideas to production.</p>
-            <div class="card-links">
-              <a class="card-link" href="https://www.youtube.com/watch?v=b1nwYVDROn0" target="_blank">
-                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/><path fill="var(--bg-secondary)" d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                Watch Episode
-              </a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="portfolio" id="blog">
-      <div class="inner">
-        <div class="section-heading">
-          <h2>Blog</h2>
-          <p>Some of my recent posts on the AWS News Blog.</p>
-        </div>
-        <div class="card-grid">
-          <article class="card">
-            <div class="card-meta blog-meta">
-              <span class="category">AWS News Blog</span>
-              <span class="date">2024</span>
-            </div>
-            <h3>Amazon Bedrock Guardrails now supports multimodal toxicity detection with image support (preview)</h3>
-            <p>Launch post for image-aware content filtering in Guardrails—how to configure thresholds, and test the feature in the console and SDKs.</p>
-            <div class="card-links">
-              <a class="card-link" href="https://aws.amazon.com/blogs/aws/amazon-bedrock-guardrails-now-supports-multimodal-toxicity-detection-with-image-support/" target="_blank">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                Read Article
-              </a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-meta blog-meta">
-              <span class="category">AWS News Blog</span>
-              <span class="date">2024</span>
-            </div>
-            <h3>Introducing the next generation of Amazon SageMaker: The center for all your data, analytics, and AI</h3>
-            <p>A tour of the new unified SageMaker—Unified Studio, Amazon Bedrock IDE integration, and Amazon Q woven into everyday workflows.</p>
-            <div class="card-links">
-              <a class="card-link" href="https://aws.amazon.com/blogs/aws/introducing-the-next-generation-of-amazon-sagemaker-the-center-for-all-your-data-analytics-and-ai/" target="_blank">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                Read Article
-              </a>
-            </div>
-          </article>
-          <article class="card">
-            <div class="card-meta blog-meta">
-              <span class="category">AWS News Blog</span>
-              <span class="date">2024</span>
-            </div>
-            <h3>Introducing multi-agent collaboration capability for Amazon Bedrock (preview)</h3>
-            <p>How Bedrock's supervisor-and-subagents model helps specialized agents work together on complex tasks—plus a step-by-step demo to get started.</p>
-            <div class="card-links">
-              <a class="card-link" href="https://aws.amazon.com/blogs/aws/introducing-multi-agent-collaboration-capability-for-amazon-bedrock/" target="_blank">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                Read Article
-              </a>
-            </div>
-          </article>
-        </div>
-        <p class="section-cta">
-          <a class="card-link" href="https://aws.amazon.com/blogs/aws/author/antjebar/" target="_blank">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            All Articles on AWS News Blog
+        <!-- Scannable Datasheet List for Podcasts, Press & AWS Blog Archive -->
+        <div class="media-table" id="media-table">
+          <a class="media-row" data-cat="media" href="https://www.youtube.com/watch?v=RUklH7dDoRQ" target="_blank" rel="noopener noreferrer">
+            <span class="media-date">Feb 2026</span>
+            <span class="media-outlet">Super Data Science</span>
+            <span class="media-title">Reinforcement Learning for Agents</span>
+            <span class="media-kind">Podcast ↗</span>
           </a>
-        </p>
+          <a class="media-row" data-cat="media" href="https://thenewstack.io/antje-barth-podcast/" target="_blank" rel="noopener noreferrer">
+            <span class="media-date">Jul 2025</span>
+            <span class="media-outlet">The New Stack</span>
+            <span class="media-title">How AWS is Helping Developers with AI Reality</span>
+            <span class="media-kind">Podcast ↗</span>
+          </a>
+          <a class="media-row" data-cat="media" href="https://www.youtube.com/watch?v=FGGU7pUJqSQ" target="_blank" rel="noopener noreferrer">
+            <span class="media-date">Jun 2025</span>
+            <span class="media-outlet">theCUBE</span>
+            <span class="media-title">How open source and agentic AI are converging</span>
+            <span class="media-kind">Interview ↗</span>
+          </a>
+          <a class="media-row" data-cat="media" href="https://thenewstack.io/three-ai-assisted-development-skills-you-can-start-using-today/" target="_blank" rel="noopener noreferrer">
+            <span class="media-date">Apr 2025</span>
+            <span class="media-outlet">The New Stack</span>
+            <span class="media-title">Three AI-Assisted Development Skills You Can Use Today</span>
+            <span class="media-kind">Article ↗</span>
+          </a>
+          <a class="media-row" data-cat="media" href="https://whatthedev.buzzsprout.com/673192/episodes/16984114-304-the-skills-developers-need-in-an-era-of-ai-development-with-aws-antje-barth" target="_blank" rel="noopener noreferrer">
+            <span class="media-date">Apr 2025</span>
+            <span class="media-outlet">SD Times</span>
+            <span class="media-title">The skills developers need in an AI era</span>
+            <span class="media-kind">Podcast ↗</span>
+          </a>
+          <a class="media-row" data-cat="media" href="https://www.youtube.com/watch?v=b1nwYVDROn0" target="_blank" rel="noopener noreferrer">
+            <span class="media-date">Oct 2024</span>
+            <span class="media-outlet">The Ravit Show</span>
+            <span class="media-title">Generative AI/ML for developers</span>
+            <span class="media-kind">Podcast ↗</span>
+          </a>
+          <a class="media-row" data-cat="blog" href="https://aws.amazon.com/blogs/aws/amazon-bedrock-guardrails-now-supports-multimodal-toxicity-detection-with-image-support/" target="_blank" rel="noopener noreferrer">
+            <span class="media-date">2024</span>
+            <span class="media-outlet">AWS News Blog</span>
+            <span class="media-title">Amazon Bedrock Guardrails multimodal toxicity detection with image support</span>
+            <span class="media-kind">Blog ↗</span>
+          </a>
+          <a class="media-row" data-cat="blog" href="https://aws.amazon.com/blogs/aws/introducing-the-next-generation-of-amazon-sagemaker-the-center-for-all-your-data-analytics-and-ai/" target="_blank" rel="noopener noreferrer">
+            <span class="media-date">2024</span>
+            <span class="media-outlet">AWS News Blog</span>
+            <span class="media-title">Introducing the next generation of Amazon SageMaker</span>
+            <span class="media-kind">Blog ↗</span>
+          </a>
+          <a class="media-row" data-cat="blog" href="https://aws.amazon.com/blogs/aws/introducing-multi-agent-collaboration-capability-for-amazon-bedrock/" target="_blank" rel="noopener noreferrer">
+            <span class="media-date">2024</span>
+            <span class="media-outlet">AWS News Blog</span>
+            <span class="media-title">Introducing multi-agent collaboration capability for Amazon Bedrock</span>
+            <span class="media-kind">Blog ↗</span>
+          </a>
+          <div class="media-footer-row">
+            <span>Zero idle YouTube iframes loaded until click.</span>
+            <a href="https://aws.amazon.com/blogs/aws/author/antjebar/" target="_blank" rel="noopener noreferrer">All AWS News Blog posts ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- STAGE 04: KV CACHE / ARCHIVE — BOOKS, COURSES & COMMUNITY        -->
+    <!-- ================================================================ -->
+    <section class="section" id="books" data-stage="books">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="stage-eyebrow chip-kv">STAGE 04 · KV CACHE · ARCHIVE — BOOKS, TEACHING &amp; COMMUNITY</span>
+            <h2>Books, Teaching &amp; Community</h2>
+            <p class="section-sub">
+              Before multi-silicon, I co-authored 900+ pages on AWS so you wouldn’t have to—and taught 500K+ learners with DeepLearning.AI.
+            </p>
+          </div>
+        </div>
+
+        <div class="books-grid">
+          <article class="panel book-card">
+            <div class="book-media">
+              <img src="assets/gaia-thumb.jpg" alt="Generative AI on AWS book cover" loading="lazy" />
+            </div>
+            <div class="panel-top" style="margin-bottom: 0;">
+              <span class="tag tag-cyan">O’Reilly Book</span>
+            </div>
+            <h3>Generative AI on AWS</h3>
+            <p>Build multimodal applications with foundation models, LLMs, and diffusion models. Covers fine-tuning (RLHF, PEFT), RAG, and production deployment.</p>
+            <div class="inline-links">
+              <a class="chip-link" href="https://www.amazon.com/Generative-AWS-Context-Aware-Multimodal-Applications/dp/1098159225" target="_blank" rel="noopener noreferrer">Amazon ↗</a>
+              <a class="chip-link" href="https://github.com/generative-ai-on-aws/generative-ai-on-aws" target="_blank" rel="noopener noreferrer">Code ↗</a>
+              <a class="chip-link" href="https://course.generativeaionaws.com" target="_blank" rel="noopener noreferrer">Course ↗</a>
+            </div>
+          </article>
+
+          <article class="panel book-card">
+            <div class="book-media">
+              <img src="assets/dsoaws-thumb.jpg" alt="Data Science on AWS book cover" loading="lazy" />
+            </div>
+            <div class="panel-top" style="margin-bottom: 0;">
+              <span class="tag tag-cyan">O’Reilly Book</span>
+            </div>
+            <h3>Data Science on AWS</h3>
+            <p>End-to-end machine learning pipelines—from data engineering and distributed model training through tuning and scalable production deployment.</p>
+            <div class="inline-links">
+              <a class="chip-link" href="https://www.amazon.com/Data-Science-AWS-End-End/dp/1492079391" target="_blank" rel="noopener noreferrer">Amazon ↗</a>
+              <a class="chip-link" href="https://github.com/data-science-on-aws/workshop" target="_blank" rel="noopener noreferrer">Code ↗</a>
+            </div>
+          </article>
+
+          <article class="panel book-card">
+            <div class="book-media">
+              <img src="assets/gaia-instructors.png" alt="Generative AI with Large Language Models course instructors" loading="lazy" />
+            </div>
+            <div class="panel-top" style="margin-bottom: 0;">
+              <span class="tag tag-emerald">DeepLearning.AI · 500K+ Learners</span>
+            </div>
+            <h3>Generative AI with LLMs</h3>
+            <p>Co-instructed in collaboration with Dr. Andrew Ng and DeepLearning.AI. Covers the full GenAI lifecycle, scaling laws, tuning, and inference trade-offs.</p>
+            <div class="inline-links">
+              <a class="chip-link" href="https://www.deeplearning.ai/courses/generative-ai-with-llms/" target="_blank" rel="noopener noreferrer">Explore Course ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="community-strip">
+          <a class="community-item" href="https://www.meetup.com/ai-performance-engineering/" target="_blank" rel="noopener noreferrer">
+            <span class="community-role">Co-host</span>
+            <span class="community-name">AI Performance Engineering Meetup ↗</span>
+            <span class="community-desc">Live technical sessions on kernels, inference systems, and hardware efficiency.</span>
+          </a>
+          <a class="community-item" href="https://www.youtube.com/@AIPerformanceEngineering" target="_blank" rel="noopener noreferrer">
+            <span class="community-role">YouTube Channel</span>
+            <span class="community-name">@AIPerformanceEngineering ↗</span>
+            <span class="community-desc">Recorded deep dives, demos, and meetup talks on AI performance.</span>
+          </a>
+          <a class="community-item" href="https://www.womeninbigdata.org/" target="_blank" rel="noopener noreferrer">
+            <span class="community-role">Co-founder · Düsseldorf Chapter</span>
+            <span class="community-name">Women in Big Data ↗</span>
+            <span class="community-desc">Community supporting women across data, infrastructure, and AI engineering.</span>
+          </a>
+        </div>
       </div>
     </section>
   </main>
 
+  <!-- Telemetry Footer -->
   <footer class="site-footer" id="contact">
-    <div class="inner">
-      <div class="footer-meta">
-        <p>© <span id="year"></span> Antje Barth. All rights reserved.</p>
+    <div class="container">
+      <div class="footer-telemetry">
+        <span><span class="telemetry-accent" id="ttft-readout">TTFT: --ms</span> · 0 GPUs harmed rendering this page · 100% static HTML (0 KV caches evicted)</span>
+        <span>STATUS: DISAGGREGATED</span>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> Antje Barth · San Francisco Bay Area</p>
+        <div class="footer-links">
+          <a href="https://gimletlabs.ai" target="_blank" rel="noopener noreferrer">Gimlet Labs</a>
+          <a href="https://github.com/antje" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/antje-barth/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://x.com/anbarth" target="_blank" rel="noopener noreferrer">X</a>
+          <a href="https://www.youtube.com/@AIPerformanceEngineering" target="_blank" rel="noopener noreferrer">YouTube</a>
+        </div>
       </div>
     </div>
   </footer>
@@ -1311,38 +599,63 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Antje Barth",
-    "jobTitle": "Member of Technical Staff, AI Product Leader",
+    "jobTitle": "Member of Technical Staff",
     "worksFor": {
       "@type": "Organization",
-      "name": "Amazon AGI"
+      "name": "Gimlet Labs",
+      "url": "https://gimletlabs.ai"
     },
-    "url": "https://antje.cloud",
+    "url": "https://antje.dev",
     "sameAs": [
+      "https://github.com/antje",
       "https://www.linkedin.com/in/antje-barth/",
       "https://x.com/anbarth",
-      "https://github.com/antje"
+      "https://www.youtube.com/@AIPerformanceEngineering"
     ]
   }
   </script>
 
   <script>
+    // Year + real client TTFT readout
     const yearEl = document.getElementById('year');
-    if (yearEl) {
-      yearEl.textContent = new Date().getFullYear();
-    }
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-    // Mobile menu toggle
-    const hamburger = document.querySelector('.hamburger');
-    const mobileMenu = document.querySelector('.mobile-menu');
-
-    hamburger.addEventListener('click', () => {
-      hamburger.classList.toggle('active');
-      mobileMenu.classList.toggle('active');
-      hamburger.setAttribute('aria-expanded',
-        hamburger.classList.contains('active'));
+    window.addEventListener('load', () => {
+      const ttftEl = document.getElementById('ttft-readout');
+      if (!ttftEl) return;
+      const navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      const ms = navEntry && navEntry.domContentLoadedEventEnd > 0
+        ? Math.max(1, Math.round(navEntry.domContentLoadedEventEnd))
+        : Math.max(1, Math.round(performance.now()));
+      ttftEl.textContent = `TTFT: ${ms}ms`;
     });
 
-    // Close mobile menu when clicking a link
+    // Theme toggle (dark default matching GitHub header, persisted in localStorage)
+    const html = document.documentElement;
+    const themeToggle = document.getElementById('theme-toggle');
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'light') {
+      html.setAttribute('data-theme', 'light');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      if (next === 'light') {
+        html.setAttribute('data-theme', 'light');
+      } else {
+        html.removeAttribute('data-theme');
+      }
+      localStorage.setItem('theme', next);
+    });
+
+    // Mobile menu toggle
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    hamburger.addEventListener('click', () => {
+      const open = hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('active', open);
+      hamburger.setAttribute('aria-expanded', String(open));
+    });
     mobileMenu.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         hamburger.classList.remove('active');
@@ -1351,28 +664,118 @@
       });
     });
 
-    // Theme toggle
-    const themeToggle = document.querySelector('.theme-toggle');
-    const html = document.documentElement;
-
-    // Check for saved preference or default to dark
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme) {
-      html.setAttribute('data-theme', savedTheme);
+    // Speculative TL;DR drawer
+    const specToggle = document.getElementById('spec-toggle');
+    const specDrawer = document.getElementById('spec-drawer');
+    const specClose = document.getElementById('spec-close');
+    function setSpecOpen(open) {
+      specDrawer.hidden = !open;
+      specToggle.setAttribute('aria-expanded', String(open));
     }
+    specToggle.addEventListener('click', () => setSpecOpen(specDrawer.hidden));
+    specClose.addEventListener('click', () => setSpecOpen(false));
 
-    themeToggle.addEventListener('click', () => {
-      const currentTheme = html.getAttribute('data-theme');
-      const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-
-      if (newTheme === 'dark') {
-        html.removeAttribute('data-theme');
-      } else {
-        html.setAttribute('data-theme', newTheme);
+    // Interactive Roofline Model
+    const workloads = {
+      decode: {
+        cx: 116, cy: 90, color: 'var(--emerald)',
+        text: 'Decode (batch=32) → Low arithmetic intensity. KV-cache reads pin you to the bandwidth slope—SRAM chips shine here.'
+      },
+      prefill: {
+        cx: 274, cy: 30, color: 'var(--cyan)',
+        text: 'Prefill (long prompt) → High arithmetic intensity past the ridge point. Tensor Cores stay fed on GPUs.'
+      },
+      tool: {
+        cx: 74, cy: 132, color: 'var(--amber)',
+        text: 'Agent Tool Call → Waiting on HTTP/JSON/search. Don’t burn an H100 waiting on curl—route to CPU.'
       }
+    };
+    const roofDot = document.getElementById('roof-dot');
+    const roofRing = document.getElementById('roof-ring');
+    const wlCaption = document.getElementById('wl-caption');
+    const wlBtns = document.querySelectorAll('.wl-btn');
 
-      localStorage.setItem('theme', newTheme);
+    wlBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.wl;
+        const w = workloads[key];
+        roofDot.setAttribute('cx', w.cx);
+        roofDot.setAttribute('cy', w.cy);
+        roofDot.style.fill = w.color;
+        roofRing.setAttribute('cx', w.cx);
+        roofRing.setAttribute('cy', w.cy);
+        roofRing.style.stroke = w.color;
+        wlCaption.textContent = w.text;
+        wlBtns.forEach(b => b.classList.toggle('active', b === btn));
+      });
     });
+
+    // Batch Size Reality Check slider
+    const batchSlider = document.getElementById('batch-slider');
+    const batchValue = document.getElementById('batch-value');
+    const batchVerdict = document.getElementById('batch-verdict');
+    batchSlider.addEventListener('input', () => {
+      const v = Number(batchSlider.value);
+      batchValue.textContent = `batch = ${v}`;
+      if (v < 32) {
+        batchVerdict.textContent = '→ Memory-bandwidth bound (reading model weights + KV cache for every token).';
+      } else if (v < 128) {
+        batchVerdict.textContent = '→ Still memory-bandwidth bound. KV cache traffic grows linearly with batch.';
+      } else if (v < 220) {
+        batchVerdict.textContent = '→ Surprisingly, STILL memory-bandwidth bound. (And now you’re running out of HBM.)';
+      } else {
+        batchVerdict.textContent = '→ Nice try. Still memory-bandwidth bound. Read the SRAM post above ↑';
+      }
+    });
+
+    // Speaking & Media filter
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const keynotesGrid = document.getElementById('keynotes-grid');
+    const mediaTable = document.getElementById('media-table');
+    const mediaRows = document.querySelectorAll('.media-row');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+        keynotesGrid.hidden = filter === 'media' || filter === 'blog';
+        mediaTable.hidden = filter === 'keynotes';
+        mediaRows.forEach(row => {
+          row.hidden = filter !== 'all' && row.dataset.cat !== filter;
+        });
+      });
+    });
+
+    // Click-to-load YouTube embeds (zero idle iframe load cost)
+    document.querySelectorAll('.yt-facade').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.yt;
+        const title = btn.dataset.title || 'YouTube video';
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube.com/embed/${id}?autoplay=1`;
+        iframe.title = title;
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        iframe.allowFullscreen = true;
+        btn.replaceChildren(iframe);
+      }, { once: true });
+    });
+
+    // Highlight active stage in disaggregated pipeline bar on scroll
+    const stageLinks = document.querySelectorAll('[data-stage-link]');
+    const sections = document.querySelectorAll('[data-stage]');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.dataset.stage;
+            stageLinks.forEach(link => {
+              link.classList.toggle('is-active', link.dataset.stageLink === id);
+            });
+          }
+        });
+      }, { rootMargin: '-30% 0px -55% 0px' });
+      sections.forEach(sec => observer.observe(sec));
+    }
   </script>
 
   <!-- Cloudflare Web Analytics -->
