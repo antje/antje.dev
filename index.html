@@ -44,7 +44,7 @@
         <ul class="nav-links">
           <li><a href="#about">About</a></li>
           <li><a href="#research">Research</a></li>
-          <li><a href="#speaking">Speaking &amp; Media</a></li>
+          <li><a href="#speaking">Videos &amp; Media</a></li>
           <li><a href="#books">Books &amp; Teaching</a></li>
         </ul>
       </nav>
@@ -66,7 +66,7 @@
           <a class="icon-btn" href="https://x.com/anbarth" target="_blank" rel="noopener noreferrer" aria-label="X">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
           </a>
-          <a class="icon-btn" href="https://www.youtube.com/@AIPerformanceEngineering" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+          <a class="icon-btn" href="https://www.youtube.com/@antje-barth" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.51 3.55 12 3.55 12 3.55s-7.51 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.87.5 9.38.5 9.38.5s7.51 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>
           </a>
         </div>
@@ -100,12 +100,12 @@
       <ul>
         <li><a href="#about">01 · About</a></li>
         <li><a href="#research">02 · Research &amp; Tools</a></li>
-        <li><a href="#speaking">03 · Speaking &amp; Media</a></li>
+        <li><a href="#speaking">03 · Videos &amp; Media</a></li>
         <li><a href="#books">04 · Books &amp; Teaching</a></li>
         <li><a href="https://github.com/antje" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
         <li><a href="https://www.linkedin.com/in/antje-barth/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
         <li><a href="https://x.com/anbarth" target="_blank" rel="noopener noreferrer">X ↗</a></li>
-        <li><a href="https://www.youtube.com/@AIPerformanceEngineering" target="_blank" rel="noopener noreferrer">YouTube ↗</a></li>
+        <li><a href="https://www.youtube.com/@antje-barth" target="_blank" rel="noopener noreferrer">YouTube ↗</a></li>
       </ul>
     </nav>
   </header>
@@ -124,7 +124,7 @@
         </a>
         <a class="pipeline-stage" href="#speaking" data-stage-link="speaking">
           <span class="pipeline-chip chip-cpu">03 · CPU</span>
-          <span class="pipeline-label">Tool Calls / Talks</span>
+          <span class="pipeline-label">Tool Calls / Videos</span>
         </a>
         <a class="pipeline-stage" href="#books" data-stage-link="books">
           <span class="pipeline-chip chip-kv">04 · KV CACHE</span>
@@ -179,7 +179,7 @@
 
             <div class="hero-actions">
               <a class="btn btn-primary" href="#research">Read research notes →</a>
-              <a class="btn btn-secondary" href="#speaking">Watch keynotes</a>
+              <a class="btn btn-secondary" href="#keynotes-grid">Watch keynotes</a>
               <a class="btn btn-secondary" href="https://www.meetup.com/ai-performance-engineering/" target="_blank" rel="noopener noreferrer">AI Perf Meetup ↗</a>
             </div>
           </div>
@@ -232,6 +232,7 @@
             <p id="wl-caption" class="wl-caption">
               Decode (batch=32) → Low arithmetic intensity. KV-cache reads pin you to the bandwidth slope, where SRAM chips shine.
             </p>
+            <a class="chart-shortcut" href="#shorts">Watch Arithmetically Intense <span aria-hidden="true">↓</span></a>
           </div>
         </div>
       </div>
@@ -336,26 +337,63 @@
     </section>
 
     <!-- ================================================================ -->
-    <!-- STAGE 03: TOOL CALLS / CPU: SPEAKING, PODCASTS & WRITING         -->
+    <!-- STAGE 03: TOOL CALLS / CPU: VIDEOS & MEDIA                      -->
     <!-- ================================================================ -->
     <section class="section" id="speaking" data-stage="speaking">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head media-head">
           <div>
-            <span class="stage-eyebrow chip-cpu">STAGE 03 · TOOL CALLS · CPU / KEYNOTES, PODCASTS &amp; WRITING</span>
-            <h2>Speaking &amp; Media</h2>
-            <p class="section-sub">
-              Conference keynotes, technical podcasts, and writing spanning my current work in AI performance and earlier chapters at Amazon AGI and AWS.
-            </p>
+            <span class="stage-eyebrow chip-cpu">STAGE 03 · TOOL CALLS · CPU</span>
+            <h2>Videos &amp; Media</h2>
           </div>
 
-          <div class="filter-bar" role="group" aria-label="Filter speaking and media">
-            <button class="filter-btn active" type="button" data-filter="all">All</button>
-            <button class="filter-btn" type="button" data-filter="keynotes">Keynotes</button>
-            <button class="filter-btn" type="button" data-filter="media">Podcasts &amp; Press</button>
-            <button class="filter-btn" type="button" data-filter="blog">AWS Blog Archive</button>
+          <div class="filter-bar" role="group" aria-label="Filter videos and media">
+            <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-btn" type="button" data-filter="shorts" aria-pressed="false">Shorts</button>
+            <button class="filter-btn" type="button" data-filter="keynotes" aria-pressed="false">Keynotes</button>
+            <button class="filter-btn" type="button" data-filter="media" aria-pressed="false">Podcasts &amp; Press</button>
+            <button class="filter-btn" type="button" data-filter="blog" aria-pressed="false">AWS Blog Archive</button>
           </div>
         </div>
+
+        <section class="shorts panel" id="shorts" aria-labelledby="series-title">
+          <div class="series-head">
+            <div>
+              <a class="series-channel" href="https://www.youtube.com/@antje-barth/shorts" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 28 20" width="22" height="16" aria-hidden="true">
+                  <rect width="28" height="20" rx="6" fill="#ff0033"/>
+                  <path fill="#fff" d="M11 5.5v9l8-4.5z"/>
+                </svg>
+                YouTube Shorts <span>· @antje-barth</span>
+              </a>
+              <h3 id="series-title">Arithmetically Intense</h3>
+              <p>AI performance in 100 seconds or less.</p>
+            </div>
+            <a class="btn btn-secondary subscribe" href="https://www.youtube.com/@antje-barth?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="shorts-grid"></div>
+          <a class="playlist-link" href="https://www.youtube.com/playlist?list=PLVpiBDI1Ti5A" target="_blank" rel="noopener noreferrer">View full playlist ↗</a>
+        </section>
+        <template id="short-template">
+          <article class="short-card">
+            <button type="button" class="yt-facade short-preview">
+              <img loading="lazy" width="450" height="800" alt="" />
+              <span class="short-controls" aria-hidden="true">
+                <span class="yt-play-btn">▶ Play Short</span>
+                <span class="duration"></span>
+              </span>
+            </button>
+            <div class="short-info">
+              <h4></h4>
+              <p></p>
+              <div class="short-tags"></div>
+              <div class="short-links">
+                <a class="short-watch" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+                <a class="short-article" target="_blank" rel="noopener noreferrer">Read the deep dive ↗</a>
+              </div>
+            </div>
+          </article>
+        </template>
 
         <!-- Fast Click-to-Load Keynote Cards -->
         <div class="keynotes-grid" id="keynotes-grid">
@@ -593,7 +631,7 @@
           <a href="https://github.com/antje" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://www.linkedin.com/in/antje-barth/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href="https://x.com/anbarth" target="_blank" rel="noopener noreferrer">X</a>
-          <a href="https://www.youtube.com/@AIPerformanceEngineering" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="https://www.youtube.com/@antje-barth" target="_blank" rel="noopener noreferrer">YouTube</a>
         </div>
       </div>
     </div>
@@ -615,7 +653,7 @@
       "https://github.com/antje",
       "https://www.linkedin.com/in/antje-barth/",
       "https://x.com/anbarth",
-      "https://www.youtube.com/@AIPerformanceEngineering"
+      "https://www.youtube.com/@antje-barth"
     ]
   }
   </script>
@@ -731,36 +769,107 @@
       }
     });
 
-    // Speaking & Media filter
+    // Keep the playlist link if the local feed is unavailable.
+    const shorts = document.getElementById('shorts');
+    const shortTemplate = document.getElementById('short-template');
+    function shortCard({ id, title, description, tags, duration, article }) {
+      const card = shortTemplate.content.firstElementChild.cloneNode(true);
+      const preview = card.querySelector('button');
+      preview.dataset.yt = id;
+      preview.dataset.title = title;
+      preview.setAttribute('aria-label', 'Play ' + title + (duration ? ', ' + duration : ''));
+      const poster = preview.querySelector('img');
+      poster.addEventListener('error', () => {
+        poster.src = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
+      }, { once: true });
+      poster.src = 'https://i.ytimg.com/vi/' + id + '/oar2.jpg';
+      card.querySelector('.duration').textContent = duration;
+      card.querySelector('h4').textContent = title.replace('. ', '.\n');
+      card.querySelector('p').textContent = description;
+      for (const tag of tags) {
+        const label = document.createElement('span');
+        label.className = 'tag';
+        label.textContent = tag;
+        card.querySelector('.short-tags').append(label);
+      }
+      card.querySelector('.short-watch').href = 'https://www.youtube.com/shorts/' + id;
+      const deepDive = card.querySelector('.short-article');
+      if (article && new URL(article).protocol === 'https:') {
+        deepDive.href = article;
+      } else {
+        deepDive.remove();
+      }
+      return card;
+    }
+
+    async function loadShorts() {
+      const response = await fetch('assets/shorts.json');
+      if (!response.ok) return;
+      const episodes = await response.json();
+      const cards = episodes.filter(episode => /^[\w-]{11}$/.test(episode.id) && episode.title).map(shortCard);
+      if (cards.length === 0) return;
+      shorts.classList.toggle('featured', cards.length === 1);
+      shorts.querySelector('.shorts-grid').replaceChildren(...cards);
+    }
+    loadShorts().catch(error => console.warn('Could not load the Shorts playlist', error));
+
+    // Videos & Media filter
     const filterBtns = document.querySelectorAll('.filter-btn');
     const keynotesGrid = document.getElementById('keynotes-grid');
     const mediaTable = document.getElementById('media-table');
     const mediaRows = document.querySelectorAll('.media-row');
 
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const filter = btn.dataset.filter;
-        filterBtns.forEach(b => b.classList.toggle('active', b === btn));
-        keynotesGrid.hidden = filter === 'media' || filter === 'blog';
-        mediaTable.hidden = filter === 'keynotes';
-        mediaRows.forEach(row => {
-          row.hidden = filter !== 'all' && row.dataset.cat !== filter;
-        });
+    function showMedia(filter) {
+      filterBtns.forEach(btn => {
+        const selected = btn.dataset.filter === filter;
+        btn.classList.toggle('active', selected);
+        btn.setAttribute('aria-pressed', String(selected));
       });
+      shorts.hidden = filter !== 'all' && filter !== 'shorts';
+      keynotesGrid.hidden = filter !== 'all' && filter !== 'keynotes';
+      mediaTable.hidden = filter === 'keynotes' || filter === 'shorts';
+      mediaRows.forEach(row => {
+        row.hidden = filter !== 'all' && row.dataset.cat !== filter;
+      });
+      if (activeVideo?.iframe.closest('[hidden]')) stopVideo();
+    }
+
+    filterBtns.forEach(btn => btn.addEventListener('click', () => showMedia(btn.dataset.filter)));
+
+    // Reveal a filtered-out destination before the browser scrolls to it.
+    document.querySelectorAll('a[href="#shorts"], a[href="#keynotes-grid"], a[href="#speaking"]').forEach(link => {
+      link.addEventListener('click', () => showMedia('all'));
+    });
+    window.addEventListener('hashchange', () => {
+      const target = document.getElementById(location.hash.slice(1));
+      if ((target === shorts || target === keynotesGrid) && target.hidden) {
+        showMedia('all');
+        target.scrollIntoView();
+      }
     });
 
-    // Click-to-load YouTube embeds (zero idle iframe load cost)
-    document.querySelectorAll('.yt-facade').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const id = btn.dataset.yt;
-        const title = btn.dataset.title || 'YouTube video';
-        const iframe = document.createElement('iframe');
-        iframe.src = `https://www.youtube.com/embed/${id}?autoplay=1`;
-        iframe.title = title;
-        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-        iframe.allowFullscreen = true;
-        btn.replaceChildren(iframe);
-      }, { once: true });
+    // Only the selected video has a player, even after switching filters.
+    let activeVideo;
+    function stopVideo() {
+      if (!activeVideo) return;
+      activeVideo.iframe.replaceWith(activeVideo.button);
+      activeVideo = null;
+    }
+
+    document.getElementById('speaking').addEventListener('click', event => {
+      const button = event.target.closest('button[data-yt]');
+      if (!button) return;
+      stopVideo();
+      const iframe = document.createElement('iframe');
+      iframe.className = button.className;
+      iframe.src = `https://www.youtube-nocookie.com/embed/${button.dataset.yt}?autoplay=1`;
+      iframe.title = button.dataset.title;
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      button.replaceWith(iframe);
+      iframe.focus({ preventScroll: true });
+      activeVideo = { iframe, button };
     });
 
     // Highlight active stage in disaggregated pipeline bar on scroll

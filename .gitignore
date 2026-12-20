@@ -38,3 +38,5 @@ build/
 *.tmp
 *.temp
 
+# Python playlist checks
+__pycache__/
