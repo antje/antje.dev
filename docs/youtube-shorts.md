@@ -4,7 +4,7 @@
 
 Add a public, embeddable Short from [@antje-barth](https://www.youtube.com/@antje-barth/shorts) to [Arithmetically Intense in 100 Seconds](https://www.youtube.com/playlist?list=PLVpiBDI1Ti5A). The playlist selects episodes. Keep long-form videos in the other playlists.
 
-The [scheduled workflow](../.github/workflows/sync-shorts.yml) runs on `main` every four hours at 17 minutes past the hour, UTC. It can also be run manually from GitHub Actions. It reads the [public playlist feed](https://www.youtube.com/feeds/videos.xml?playlist_id=PLVpiBDI1Ti5A) without an API key. The feed lists recent items and can lag behind YouTube Studio.
+The [workflow](../.github/workflows/sync-shorts.yml) is scheduled to run on `main` once a day at 04:17 UTC. You can also run it manually from GitHub Actions. It reads the [public playlist feed](https://www.youtube.com/feeds/videos.xml?playlist_id=PLVpiBDI1Ti5A) without an API key. The feed lists recent items and can lag behind YouTube Studio.
 
 - [The sync script](../scripts/sync_shorts.py) saves the four newest distinct episodes available in the feed by publication date. One video gets a featured layout. Two to four get a row that scrolls horizontally on smaller screens.
 - New cards use the first line of prose, up to three topic hashtags and an optional Gimlet Labs blog link from the description. Use `CURATED` in the script for custom copy, tags or another trusted article. The episode duration comes from the feed or public Short page when available.
