@@ -1,1 +1,14 @@
-[{"id":"evj6VUOMRfw","title":"One Prompt, Two Chips. How NVIDIA and Cerebras Work Together","description":"An NVIDIA GPU reads the prompt. A Cerebras wafer generates the answer, one token at a time. How does the handoff work?","tags":["Multi-silicon","GPU","SRAM"],"article":"https://gimletlabs.ai/blog/gpus-to-wafers","duration":"0:59"}]
+[
+  {
+    "id": "evj6VUOMRfw",
+    "title": "One Prompt, Two Chips. How NVIDIA and Cerebras Work Together",
+    "description": "An NVIDIA GPU reads the prompt. A Cerebras wafer generates the answer, one token at a time. How does the handoff work?",
+    "tags": [
+      "Multi-silicon",
+      "GPU",
+      "SRAM"
+    ],
+    "article": "https://gimletlabs.ai/blog/gpus-to-wafers",
+    "duration": "0:59"
+  }
+]
